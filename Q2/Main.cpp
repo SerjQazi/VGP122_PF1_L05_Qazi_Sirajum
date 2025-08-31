@@ -1,0 +1,43 @@
+/* Create a class called Rational for performing arithmetic with fractions. Write a program to test
+your class. Use integer variables to represent the private data of the class— the numerator and the
+denominator. Provide a constructor that enables an object of this class to be initialized when it’s
+declared. The constructor should contain default values in case no initializers are provided and
+should store the fraction in reduced form.
+
+For example, the fraction 2/4 would be stored in the object as 1 in the numerator and 2 in the denominator. 
+
+Provide public member functions that perform each of the following tasks:
+a. add—Adds two Rational numbers. The result should be stored in reduced form.
+b. subtract—Subtracts two Rational numbers. Store the result in reduced form.
+c. multiply—Multiplies two Rational numbers. Store the result in reduced form.
+d. divide—Divides two Rational numbers. The result should be stored in reduced form.
+e. toRationalString—Returns a string representation of a Rational number in the form a/b, where
+a is the numerator and b is the denominator.
+f. toDouble—Returns the Rational number as a double. */
+
+#include <iostream>
+
+#include <string>
+
+#include "Rational.h"
+
+int main() {
+	int num1, denom1, num2, denom2;
+	std::cout << "Enter numerator and denominator for first rational number: ";
+	std::cin >> num1 >> denom1;
+	std::cout << "Enter numerator and denominator for second rational number: ";
+	std::cin >> num2 >> denom2;
+	Rational r1(num1, denom1);
+	Rational r2(num2, denom2);
+	Rational r3 = r1.add(r2);
+	std::cout << r1.toRationalString() << " + " << r2.toRationalString() << " = " << r3.toRationalString() << std::endl;
+	r3 = r1.subtract(r2);
+	std::cout << r1.toRationalString() << " - " << r2.toRationalString() << " = " << r3.toRationalString() << std::endl;
+	r3 = r1.multiply(r2);
+	std::cout << r1.toRationalString() << " * " << r2.toRationalString() << " = " << r3.toRationalString() << std::endl;
+	r3 = r1.divide(r2);
+	std::cout << r1.toRationalString() << " / " << r2.toRationalString() << " = " << r3.toRationalString() << std::endl;
+	std::cout << r1.toRationalString() << " as a double is " << r1.toDouble() << std::endl;
+	std::cout << r2.toRationalString() << " as a double is " << r2.toDouble() << std::endl;
+	return 0;
+}
